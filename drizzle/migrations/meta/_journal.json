@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797586887593,
+      "tag": "0000_salon_bookings_messages_roles",
+      "breakpoints": true
+    }
+  ]
+}

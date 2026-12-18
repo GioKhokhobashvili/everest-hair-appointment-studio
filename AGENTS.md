@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business details, the service menu, opening hours and booking-slot rules live in `src/lib/salon.ts` (pure, browser-safe); pages, server functions and tests read them from there, so one edit changes the site everywhere.
+- Public forms save through server functions in `src/lib/booking.functions.ts`, with the database work in `booking.server.ts`; visitors never get direct table access.
+- Staff-only pages live under `src/routes/_authenticated/`; admin access is a row in `user_roles`, checked with `has_role()` and enforced by RLS, never only in the UI.
+- One auth listener, in `src/routes/__root.tsx`; components read the user with `useSessionUser()` instead of subscribing again.
+- Photos are CDN assets referenced through `src/lib/photos.ts`; no image binaries in the repo.
